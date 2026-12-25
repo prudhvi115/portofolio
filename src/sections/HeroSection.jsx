@@ -1,91 +1,138 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-scroll';
-import { Github, Linkedin, Mail, Code } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowRight, Download } from 'lucide-react';
+import resumePdf from '../assets/Resume.pdf';
+import profilePhoto from '../assets/profile.jpg';
 
 const HeroSection = () => {
-  const text1 = "Hi, I'm Pogaku Prudhvi";
-  const text2 = "Full Stack Developer and Data Analyst";
-  const [displayText1, setDisplayText1] = useState('');
-  const [displayText2, setDisplayText2] = useState('');
+  const roleText = 'Software Developer';
+  const [displayRole, setDisplayRole] = useState('');
 
   useEffect(() => {
-    let isMounted = true;
     let i = 0;
-    let j = 0;
-    let type1;
-    let type2;
-
-    setDisplayText1('');
-    setDisplayText2('');
-
-    type1 = setInterval(() => {
-      if (!isMounted) return;
-      if (i < text1.length) {
-        setDisplayText1(text1.slice(0, i + 1));
+    const timer = setInterval(() => {
+      if (i < roleText.length) {
+        setDisplayRole(roleText.slice(0, i + 1));
         i++;
       } else {
-        clearInterval(type1);
-        type2 = setInterval(() => {
-          if (!isMounted) return;
-          if (j < text2.length) {
-            setDisplayText2(text2.slice(0, j + 1));
-            j++;
-          } else {
-            clearInterval(type2);
-          }
-        }, 50);
+        clearInterval(timer);
       }
-    }, 100);
-
-    return () => {
-      isMounted = false;
-      clearInterval(type1);
-      clearInterval(type2);
-    };
-  }, [text1, text2]);
+    }, 65);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-      {/* Background glow effects */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-purple rounded-full mix-blend-screen filter blur-[128px] opacity-20 animate-glow-pulse"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-cyan rounded-full mix-blend-screen filter blur-[128px] opacity-20 animate-glow-pulse" style={{ animationDelay: '1s' }}></div>
+    <section id="home" className="min-h-screen flex items-center relative overflow-hidden pt-24 pb-16">
+      {/* Subtle ambient background accents */}
+      <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl"></div>
+      <div className="pointer-events-none absolute bottom-0 right-0 w-[28rem] h-[28rem] bg-indigo-600/10 rounded-full blur-3xl"></div>
 
-      <div className="container mx-auto px-6 z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-4xl mx-auto"
-        >
+      <div className="container mx-auto px-6 max-w-6xl relative z-10">
+        <div className="grid md:grid-cols-12 gap-12 items-center">
+          {/* Left: Intro Content */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65 }}
+            className="md:col-span-7 text-center md:text-left order-2 md:order-1"
+          >
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/80 text-slate-300 text-xs sm:text-sm font-medium mb-6">
+              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Open to Software Developer Opportunities
+            </div>
 
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-jakarta font-extrabold text-white tracking-tight leading-tight mb-4">
+              Hi, I&apos;m <span className="text-blue-400">Pogaku Prudhvi</span>
+            </h1>
 
-          <h1 className="text-4xl md:text-6xl font-rajdhani font-bold mb-4 h-16 md:h-20 text-white">
-            {displayText1}
-            <span className="animate-pulse border-r-2 border-neon-cyan ml-1"></span>
-          </h1>
-          <h2 className="text-xl md:text-3xl text-neon-pink font-medium mb-10 h-10 md:h-12 neon-text-pink">
-            {displayText2}
-          </h2>
+            <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-slate-300 mb-5 h-8">
+              {displayRole}
+              <span className="inline-block w-0.5 h-6 bg-blue-400 ml-1 align-middle animate-pulse"></span>
+            </h2>
 
-          <div className="flex flex-col sm:flex-row justify-center gap-6 mb-12">
-            <Link to="projects" smooth={true} duration={500} className="px-8 py-3 rounded border border-neon-cyan text-neon-cyan hover:bg-neon-cyan hover:text-black transition-all cursor-pointer neon-box-cyan font-bold tracking-wider">
-              VIEW PROJECTS
-            </Link>
-            <a href="/Resume.pdf" download="Prudhvi_Resume.pdf" className="px-8 py-3 rounded border border-neon-purple text-neon-purple hover:bg-neon-purple hover:text-white transition-all cursor-pointer neon-box-purple font-bold tracking-wider flex items-center justify-center">
-              DOWNLOAD RESUME
-            </a>
-            <Link to="contact" smooth={true} duration={500} className="px-8 py-3 rounded border border-neon-pink text-neon-pink hover:bg-neon-pink hover:text-white transition-all cursor-pointer neon-box-pink font-bold tracking-wider shadow-[0_0_10px_#ec4899]">
-              CONTACT ME
-            </Link>
-          </div>
+            <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl mx-auto md:mx-0 mb-8">
+              Final-year B.Tech Electronics and Communication Engineering student passionate about building clean, responsive web applications and turning data into actionable insights.
+            </p>
 
-          <div className="flex justify-center space-x-6">
-            <a href="https://github.com/prudhvi115" target="_blank" rel="noopener noreferrer" className="text-text-secondary hover:text-neon-cyan hover:scale-110 transition-transform"><Github size={28} /></a>
-            <a href="https://www.linkedin.com/in/prudhvipogaku1902" target="_blank" rel="noopener noreferrer" className="text-text-secondary hover:text-neon-cyan hover:scale-110 transition-transform"><Linkedin size={28} /></a>
-            <a href="mailto:pogakuprudhvi455@gmail.com" className="text-text-secondary hover:text-neon-cyan hover:scale-110 transition-transform"><Mail size={28} /></a>
-          </div>
-        </motion.div>
+            <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-9">
+              <Link
+                to="projects"
+                smooth={true}
+                offset={-80}
+                duration={500}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors cursor-pointer shadow-md shadow-blue-950/50"
+              >
+                View Projects
+                <ArrowRight size={16} />
+              </Link>
+              <a
+                href={resumePdf}
+                download="Prudhvi_Resume.pdf"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-900/80 border border-slate-700 hover:border-blue-500/70 text-slate-200 hover:text-white font-semibold text-sm transition-colors cursor-pointer"
+              >
+                <Download size={16} />
+                Download Resume
+              </a>
+              <Link
+                to="contact"
+                smooth={true}
+                offset={-80}
+                duration={500}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-700/80 hover:bg-slate-800/70 text-slate-300 hover:text-white font-semibold text-sm transition-colors cursor-pointer"
+              >
+                Contact Me
+              </Link>
+            </div>
+
+            <div className="flex justify-center md:justify-start items-center gap-4">
+              <a
+                href="https://github.com/prudhvi115"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="w-10 h-10 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-blue-500/60 flex items-center justify-center text-slate-400 hover:text-white transition-colors"
+              >
+                <Github size={19} />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/prudhvipogaku1902"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="w-10 h-10 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-blue-500/60 flex items-center justify-center text-slate-400 hover:text-white transition-colors"
+              >
+                <Linkedin size={19} />
+              </a>
+              <a
+                href="mailto:pogakuprudhvi455@gmail.com"
+                aria-label="Email"
+                className="w-10 h-10 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-blue-500/60 flex items-center justify-center text-slate-400 hover:text-white transition-colors"
+              >
+                <Mail size={19} />
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right: Profile Photo */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="md:col-span-5 flex justify-center order-1 md:order-2"
+          >
+            <div className="relative">
+              <div className="absolute -inset-2 rounded-3xl bg-gradient-to-br from-blue-500/20 via-indigo-500/10 to-transparent blur-xl"></div>
+              <div className="relative w-64 sm:w-72 md:w-80 aspect-[3/4] rounded-2xl overflow-hidden bg-[#0f172a] border border-slate-700/80 shadow-2xl shadow-black/50 ring-1 ring-white/5">
+                <img
+                  src={profilePhoto}
+                  alt="Pogaku Prudhvi"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

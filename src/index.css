@@ -3,33 +3,25 @@
 @tailwind utilities;
 
 @layer utilities {
-  .glassmorphism {
-    @apply bg-cyber-bg-sec bg-opacity-40 backdrop-blur-md border border-white border-opacity-10 shadow-lg;
-  }
-  
-  .neon-text-cyan {
-    text-shadow: 0 0 5px #00f5ff, 0 0 10px #00f5ff, 0 0 20px #00f5ff;
-  }
-  
-  .neon-text-pink {
-    text-shadow: 0 0 5px #ec4899, 0 0 10px #ec4899, 0 0 20px #ec4899;
-  }
-  
-  .neon-box-cyan {
-    box-shadow: 0 0 10px #00f5ff, 0 0 20px #00f5ff, inset 0 0 10px #00f5ff;
+  .pro-card {
+    @apply bg-slate-900/75 backdrop-blur-sm border border-slate-800/90 shadow-lg shadow-black/20;
   }
 
-  .neon-box-purple {
-    box-shadow: 0 0 10px #8b5cf6, 0 0 20px #8b5cf6, inset 0 0 10px #8b5cf6;
+  .glassmorphism {
+    @apply bg-slate-900/75 backdrop-blur-sm border border-slate-800/90 shadow-lg shadow-black/20;
   }
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
-  background-color: #050816;
-  color: #ffffff;
+  background-color: #0b1120;
+  color: #f8fafc;
 }
 
 /* Custom Scrollbar */
@@ -38,22 +30,22 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #050816;
+  background: #0b1120;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #8b5cf6;
+  background: #334155;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00f5ff;
+  background: #3b82f6;
 }
 
-/* Cyberpunk Grid Background */
-.cyber-grid {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(0, 245, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 245, 255, 0.05) 1px, transparent 1px);
+/* Subtle Professional Background */
+.pro-bg {
+  background-color: #0b1120;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(59, 130, 246, 0.14), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 60%, rgba(99, 102, 241, 0.08), transparent);
 }
